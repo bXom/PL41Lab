@@ -2,9 +2,30 @@ server:
   port: 8080
 
 spring:
+  main:
+    web-application-type: reactive
   application:
     name: pl41-gateway
   cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            # 认证中心
+            - id: pl41-auth
+#              uri: lb://pl41-auth
+              uri: http://localhost:8081
+              predicates:
+                - Path=/auth/**
+              filters:
+                - StripPrefix=1
+            - id: pl41-webapi
+#              uri: lb://pl41-webapi
+              uri: http://localhost:8083
+              predicates:
+                - Path=/api/**
+              filters:
+                - StripPrefix=1
     sentinel:
       # 取消控制台懒加载
       eager: true

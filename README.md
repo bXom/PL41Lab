@@ -1,4 +1,34 @@
-# PL41Lab
+# 练习项目 PL41Lab
+
+## 主要功能设计
+    - 用户管理、权限管理
+## 模块
+    - pl41-gateway
+    - pl41-auth
+    - pl41-webapi
+    - pl41-mysql-service
+    - pl41-utils
+## pl41-gateway
+    - 项目入口
+    - 根据 uri 转发到对应模块
+## pl41-utils
+    - 自定义异常、异常包装、自定义注解、自定义切面、工具类、枚举类、模块间通信接口
+    - 切面：权限、日志
+## pl41-auth
+    - 用户、主体、角色、权限相关服务
+    - 依赖
+        - EnableFeignClients
+        - pl41-utils：自定义注解、自定义切面（权限、日志）、异常包装、工具类
+## pl41-mysql-service
+    - mysql 相关数据持久化：用户、主体、角色、日志
+    - 依赖
+        - mybatis
+        - EnableFeignClients
+        - pl41-utils：自定义注解、自定义切面（权限、日志）、异常包装、工具类
+## pl41-webapi
+    - 依赖
+        - EnableFeignClients
+        - pl41-utils：自定义注解、自定义切面（权限、日志）、异常包装、工具类
 
 ## Sentinel
 

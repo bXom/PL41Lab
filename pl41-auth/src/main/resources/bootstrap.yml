@@ -11,3 +11,9 @@ spring:
       transport:
         # 控制台地址
         dashboard: 127.0.0.1:8718
+pl41:
+  mysql-service:
+    url: http://127.0.0.1:8082
+feign:
+  sentinel:
+    enabled: true

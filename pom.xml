@@ -19,11 +19,16 @@
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <maven.compiler.source>${java.version}</maven.compiler.source>
         <maven.compiler.target>${java.version}</maven.compiler.target>
+        <commons.io.version>2.22.0</commons.io.version>
+        <fastjson.version>2.0.66</fastjson.version>
     </properties>
 
     <modules>
         <module>pl41-gateway</module>
         <module>pl41-auth</module>
+        <module>pl41-mysql-service</module>
+        <module>pl41-utils</module>
+        <module>pl41-webapi</module>
     </modules>
 
     <!-- 依赖声明 -->
@@ -63,6 +68,19 @@
                 <version>1.18.24</version>
                 <scope>provided</scope>
             </dependency>
+
+            <dependency>
+                <groupId>com.alibaba.fastjson2</groupId>
+                <artifactId>fastjson2</artifactId>
+                <version>${fastjson.version}</version>
+            </dependency>
+
+            <!-- io常用工具类 -->
+            <dependency>
+                <groupId>commons-io</groupId>
+                <artifactId>commons-io</artifactId>
+                <version>${commons.io.version}</version>
+            </dependency>
         </dependencies>
     </dependencyManagement>
 
@@ -79,6 +97,7 @@
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
+                <version>${spring-boot.version}</version>
             </plugin>
         </plugins>
     </build>

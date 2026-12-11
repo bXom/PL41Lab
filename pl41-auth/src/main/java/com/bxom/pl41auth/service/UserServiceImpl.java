@@ -1,0 +1,42 @@
+package com.bxom.pl41auth.service;
+
+import com.bxom.pl41utils.exception.ServiceException;
+import com.bxom.pl41utils.exception.user.UserPasswordNotMatchException;
+import com.bxom.pl41utils.feign.mysql.UserInter;
+import com.bxom.pl41utils.models.User;
+import com.bxom.pl41utils.models.dto.UserLoginDTO;
+import com.bxom.pl41utils.models.resp.ResultCode;
+import com.bxom.pl41utils.models.resp.ResultInfo;
+import com.bxom.pl41utils.tools.JsonConvertUtil;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+@Service
+@RequiredArgsConstructor
+public class UserServiceImpl implements UserServiceInter {
+    private final UserInter mysqlUserInter;
+
+    @Override
+    public User loginByAccount(UserLoginDTO user) {
+        ResultInfo<?> result = mysqlUserInter.loginByAccount(user);
+        if (result.getCode() == ResultCode.SUCCESS.getCode()) {
+            return JsonConvertUtil.jsonToObject(JsonConvertUtil.objectToJson(result.getData()), User.class);
+        } else if (result.getCode() == ResultCode.USER_LOGIN_FAILED.getCode()) {
+            throw new UserPasswordNotMatchException(user.getUsername(), user.getPassword());
+        } else {
+            throw new ServiceException();
+        }
+    }
+
+    @Override
+    public User loginByPhone(UserLoginDTO user) {
+        ResultInfo<?> result = mysqlUserInter.loginByPhone(user);
+        if (result.getCode() == ResultCode.SUCCESS.getCode()) {
+            return JsonConvertUtil.jsonToObject(JsonConvertUtil.objectToJson(result.getData()), User.class);
+        } else if (result.getCode() == ResultCode.USER_LOGIN_FAILED.getCode()) {
+            throw new UserPasswordNotMatchException(user.getPhone(), user.getPassword());
+        } else {
+            throw new ServiceException();
+        }
+    }
+}

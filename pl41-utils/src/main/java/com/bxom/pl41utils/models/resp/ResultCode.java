@@ -1,0 +1,31 @@
+package com.bxom.pl41utils.models.resp;
+
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import org.springframework.http.HttpStatus;
+
+@Getter
+@AllArgsConstructor
+public enum ResultCode {
+    ILLEGAL_UUID(10001, "ILLEGAL_UUID"),
+    // UserService
+    // User
+    NOT_LOGIN(11001, "NOT_LOGIN"),
+    USER_LOGIN_FAILED(11002, "LOGIN_FAILED"),
+    USER_ILLEGAL_PHONE(11003, "ILLEGAL_PHONE"),
+    USER_ILLEGAL_SIGN_CODE(11004, "ILLEGAL_SIGN_CODE"),
+    USER_PASSWORD_FAILED(11005, "PASSWORD_FAILED"),
+    // Entity
+    USER_ILLEGAL_ENTITY_CODE(11101, "ILLEGAL_ENTITY_CODE"),
+
+    UNAUTHORIZED(403, "UNAUTHORIZED"),
+    NOT_FOUND(HttpStatus.NOT_FOUND.value(), "NOT_FOUND"),
+    BAD_REQUEST_MSG(HttpStatus.BAD_REQUEST.value(), "BAD_REQUEST_MSG"),
+    SYSTEM_ERROR(HttpStatus.INTERNAL_SERVER_ERROR.value(), "SYSTEM_ERROR"),
+    SUCCESS(HttpStatus.OK.value(), "SUCCESS"),
+    IS_NULL(HttpStatus.NO_CONTENT.value(), "DATA_IS_NULL");
+    // 响应码
+    private final int code;
+    // 响应信息
+    private final String msg;
+}

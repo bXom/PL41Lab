@@ -4,9 +4,10 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
-import org.springframework.web.servlet.function.HandlerFunction;
-import org.springframework.web.servlet.function.ServerRequest;
-import org.springframework.web.servlet.function.ServerResponse;
+import org.springframework.web.reactive.function.server.HandlerFunction;
+import org.springframework.web.reactive.function.server.ServerRequest;
+import org.springframework.web.reactive.function.server.ServerResponse;
+import reactor.core.publisher.Mono;
 
 @Component
 public class TestingHandler implements HandlerFunction<ServerResponse> {
@@ -19,8 +20,8 @@ public class TestingHandler implements HandlerFunction<ServerResponse> {
      * @return the response
      */
     @Override
-    public ServerResponse handle(ServerRequest request) throws Exception {
+    public Mono<ServerResponse> handle(ServerRequest request) {
         log.info("HELLO WORLD !!!");
-        return ServerResponse.status(HttpStatus.OK).body("HELLO WORLD !!!");
+        return ServerResponse.status(HttpStatus.OK).bodyValue("HELLO WORLD !!!");
     }
 }

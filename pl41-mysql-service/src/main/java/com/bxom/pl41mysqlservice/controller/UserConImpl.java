@@ -1,0 +1,39 @@
+package com.bxom.pl41mysqlservice.controller;
+
+import com.bxom.pl41mysqlservice.module.User;
+import com.bxom.pl41mysqlservice.service.UserServiceImpl;
+import com.bxom.pl41utils.annotation.LogAnno;
+import com.bxom.pl41utils.annotation.UserPermAnno;
+import com.bxom.pl41utils.enums.FuncEmitSource;
+import com.bxom.pl41utils.enums.FuncPermType;
+import com.bxom.pl41utils.enums.OperateType;
+import com.bxom.pl41utils.models.dto.UserLoginDTO;
+import com.bxom.pl41utils.models.resp.ResultInfo;
+import lombok.RequiredArgsConstructor;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequiredArgsConstructor
+@RequestMapping("/user")
+public class UserConImpl implements UserConInter {
+    private final UserServiceImpl userServiceImpl;
+
+    @Override
+    @LogAnno(title = "登录-账密", operateType = OperateType.SEARCH)
+    @UserPermAnno(funcPermType = FuncPermType.GUEST_USER, emitSource = FuncEmitSource.FEIGN_API)
+    @PostMapping("/login/account")
+    public ResultInfo<User> loginByAccount(@RequestBody UserLoginDTO user, com.bxom.pl41utils.models.User auth) {
+        return new ResultInfo<>(userServiceImpl.loginByAccount(user));
+    }
+
+    @Override
+    @LogAnno(title = "登录-手机验证码", operateType = OperateType.SEARCH)
+    @UserPermAnno(funcPermType = FuncPermType.GUEST_USER, emitSource = FuncEmitSource.FEIGN_API)
+    @PostMapping("/login/phone")
+    public ResultInfo<User> loginByPhone(@RequestBody UserLoginDTO user, com.bxom.pl41utils.models.User auth) {
+        return new ResultInfo<>(userServiceImpl.loginByPhone(user));
+    }
+}
