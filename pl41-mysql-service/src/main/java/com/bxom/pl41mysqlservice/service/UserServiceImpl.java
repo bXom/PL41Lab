@@ -31,6 +31,7 @@ public class UserServiceImpl implements UserServiceInter {
         return userList.get(0);
     }
 
+    // TODO: check verifyCode
     @Override
     public User loginByPhone(UserLoginDTO user) {
         UserExample example = new UserExample();
