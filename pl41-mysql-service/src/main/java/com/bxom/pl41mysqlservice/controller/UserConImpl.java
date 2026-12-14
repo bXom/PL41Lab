@@ -25,7 +25,7 @@ public class UserConImpl implements UserConInter {
     @LogAnno(title = "登录-账密", operateType = OperateType.SEARCH)
     @UserPermAnno(funcPermType = FuncPermType.GUEST_USER, emitSource = FuncEmitSource.FEIGN_API)
     @PostMapping("/login/account")
-    public ResultInfo<User> loginByAccount(@RequestBody UserLoginDTO user, com.bxom.pl41utils.models.User auth) {
+    public ResultInfo<User> loginByAccount(@RequestBody UserLoginDTO user) {
         return new ResultInfo<>(userServiceImpl.loginByAccount(user));
     }
 
@@ -33,7 +33,7 @@ public class UserConImpl implements UserConInter {
     @LogAnno(title = "登录-手机验证码", operateType = OperateType.SEARCH)
     @UserPermAnno(funcPermType = FuncPermType.GUEST_USER, emitSource = FuncEmitSource.FEIGN_API)
     @PostMapping("/login/phone")
-    public ResultInfo<User> loginByPhone(@RequestBody UserLoginDTO user, com.bxom.pl41utils.models.User auth) {
+    public ResultInfo<User> loginByPhone(@RequestBody UserLoginDTO user) {
         return new ResultInfo<>(userServiceImpl.loginByPhone(user));
     }
 }
