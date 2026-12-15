@@ -3,29 +3,29 @@ use pl41;
 DROP TABLE IF EXISTS `user`;
 create table user
 (
-    uuid            varchar(64)                              not null comment '用户 ID' primary key,
-    username        varchar(30)                              not null comment '用户账号',
-    nickname        varchar(30)                              not null comment '用户昵称',
-    email           varchar(50)    default ''                null comment '用户邮箱',
-    phone           varchar(20)    default ''                null comment '手机号码',
-    avatar          varchar(100)   default ''                null comment '头像地址',
-    password        varchar(100)   default ''                not null comment '密码',
-    pwd_update_date datetime                                 null comment '密码最后更新时间',
-    login_ip        varchar(128)   default ''                null comment '最后登录IP',
-    login_date      datetime                                 null comment '最后登录时间',
-    remark          varchar(500)                             null comment '备注',
-    -- relate
-    user_role_uuid  varchar(64)    default '00'              not null comment '用户角色',
-    entity_uuid     varchar(64)    default '00'              not null comment '实名主体',
-    -- base
-    status          enum ('1','0') default '1'               not null comment '账号状态（1正常 / 0停用）',
-    status_time     datetime       default CURRENT_TIMESTAMP not null comment '状态变更时间',
-    del_flag        enum ('1','0') default '1'               not null comment '删除标志（1正常 / 2删除）',
-    del_time        datetime                                 null comment '删除时间',
-    create_by       varchar(64)    default ''                not null comment '创建者',
-    create_time     datetime       default CURRENT_TIMESTAMP not null comment '创建时间',
-    update_by       varchar(64)    default ''                not null comment '更新者',
-    update_time     datetime       default CURRENT_TIMESTAMP not null on update CURRENT_TIMESTAMP comment '更新时间'
+    uuid            varchar(64)                               not null comment '用户 ID' primary key,
+    username        varchar(30)                               not null comment '用户账号',
+    nickname        varchar(30)                               not null comment '用户昵称',
+    email           varchar(50)     default ''                null comment '用户邮箱',
+    phone           varchar(20)     default ''                null comment '手机号码',
+    avatar          varchar(100)    default ''                null comment '头像地址',
+    password        varchar(100)    default ''                not null comment '密码',
+    pwd_update_date datetime                                  null comment '密码最后更新时间',
+    login_ip        varchar(128)    default ''                null comment '最后登录IP',
+    login_date      datetime                                  null comment '最后登录时间',
+    remark          varchar(500)                              null comment '备注',
+    user_role_uuid  varchar(64)     default '00'              not null comment '用户角色',
+    entity_uuid     varchar(64)     default '00'              not null comment '实名主体',
+    status          enum ('1', '0') default '1'               not null comment '账号状态（1正常 / 0停用）',
+    status_time     datetime        default CURRENT_TIMESTAMP not null comment '状态变更时间',
+    del_flag        enum ('1', '0') default '1'               not null comment '删除标志（1正常 / 2删除）',
+    del_time        datetime                                  null comment '删除时间',
+    create_by       varchar(64)     default ''                not null comment '创建者',
+    create_time     datetime        default CURRENT_TIMESTAMP not null comment '创建时间',
+    update_by       varchar(64)     default ''                not null comment '更新者',
+    update_time     datetime        default CURRENT_TIMESTAMP not null on update CURRENT_TIMESTAMP comment '更新时间',
+    constraint phone unique (phone),
+    constraint username unique (username)
 ) comment '用户信息表';
 INSERT INTO user (uuid, username, nickname, password, pwd_update_date, user_role_uuid, entity_uuid, create_by,
                   create_time, update_by, update_time)
@@ -57,6 +57,8 @@ values (REPEAT('0', 17) + '0', '系统管理员', 'SYS_ADMIN', CURRENT_TIMESTAMP
        (REPEAT('0', 17) + '2', '主体管理员', 'ENTITY_ADMIN', CURRENT_TIMESTAMP, REPEAT('0', 18), CURRENT_TIMESTAMP,
         REPEAT('0', 18), CURRENT_TIMESTAMP),
        (REPEAT('0', 17) + '3', '主体用户', 'ENTITY_USER', CURRENT_TIMESTAMP, REPEAT('0', 18), CURRENT_TIMESTAMP,
+        REPEAT('0', 18), CURRENT_TIMESTAMP),
+       (REPEAT('0', 17) + '4', '访客用户', 'GUEST_USER', CURRENT_TIMESTAMP, REPEAT('0', 18), CURRENT_TIMESTAMP,
         REPEAT('0', 18), CURRENT_TIMESTAMP);
 
 DROP TABLE IF EXISTS `entity`;

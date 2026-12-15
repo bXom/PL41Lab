@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pl41.example.com/schema/models/SysOperLog.json",
+  "title": "SysOperLog",
+  "description": "系统操作日志。",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "uuid": { "title": "日志 ID", "type": ["string", "null"] },
+    "title": { "title": "方法", "type": ["string", "null"] },
+    "operateType": { "title": "业务类型", "type": ["string", "null"], "description": "OTHER / INSERT / UPDATE / DELETE / SEARCH" },
+    "func": { "title": "方法名称", "type": ["string", "null"] },
+    "requestMethod": { "title": "请求方式", "type": ["string", "null"] },
+    "operatorType": { "title": "操作类别", "type": ["string", "null"], "description": "0 其它 / 1 web 端用户 / 2 移动端用户" },
+    "operUrl": { "title": "请求 URL", "type": ["string", "null"], "format": "uri" },
+    "operIp": { "title": "主机地址", "type": ["string", "null"] },
+    "operLocation": { "title": "操作地点", "type": ["string", "null"] },
+    "operParam": { "title": "请求参数", "type": ["string", "null"] },
+    "jsonResult": { "title": "返回参数", "type": ["string", "null"] },
+    "errorMsg": { "title": "错误消息", "type": ["string", "null"] },
+    "costTime": { "title": "消耗时间", "type": ["integer", "null"], "minimum": 0 },
+    "status": { "title": "账号状态", "type": ["string", "null"], "description": "1 正常 / 0 停用" },
+    "statusTime": { "title": "状态变更时间", "type": ["string", "null"], "format": "date-time" },
+    "delFlag": { "title": "删除标志", "type": ["string", "null"], "description": "1 正常 / 2 删除" },
+    "delTime": { "title": "删除时间", "type": ["string", "null"], "format": "date-time" },
+    "createBy": { "title": "创建者", "type": ["string", "null"] },
+    "createTime": { "title": "创建时间", "type": ["string", "null"], "format": "date-time" },
+    "updateBy": { "title": "更新者", "type": ["string", "null"] },
+    "updateTime": { "title": "更新时间", "type": ["string", "null"], "format": "date-time" }
+  }
+}

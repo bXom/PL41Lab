@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pl41.example.com/schema/models/dto/UserLoginDTO.json",
+  "title": "UserLoginDTO",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "username": { "title": "用户账号", "type": ["string", "null"] },
+    "email": { "title": "用户邮箱", "type": ["string", "null"], "format": "email" },
+    "phone": { "title": "手机号码", "type": ["string", "null"] },
+    "password": { "title": "密码", "type": ["string", "null"], "writeOnly": true },
+    "verifyCode": { "title": "验证码", "type": ["string", "null"] },
+    "entityUuid": { "title": "实名主体", "type": ["string", "null"] }
+  },
+  "anyOf": [
+    { "required": ["username", "password"] },
+    { "required": ["phone", "verifyCode"] }
+  ]
+}

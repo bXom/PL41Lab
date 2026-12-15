@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pl41.example.com/schema/models/Entity.json",
+  "title": "Entity",
+  "description": "主体信息。",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "uuid": { "title": "主体 ID", "type": ["string", "null"] },
+    "name": { "title": "主体名", "type": ["string", "null"] },
+    "type": { "title": "主体类型", "type": ["string", "null"], "description": "自然人 0 / 企业法人 1" },
+    "code": { "title": "身份证号或统一社会信用代码", "type": ["string", "null"] },
+    "regionCode": { "title": "行政区划代码", "type": ["string", "null"] },
+    "address": { "title": "详细地址", "type": ["string", "null"] },
+    "legalRepresent": { "title": "法定代表人或联系人", "type": ["string", "null"] },
+    "phone": { "title": "联系电话", "type": ["string", "null"] },
+    "email": { "title": "邮箱", "type": ["string", "null"], "format": "email" },
+    "verified": { "title": "认证状态", "type": ["string", "null"], "description": "待认证 0 / 认证通过 1 / 认证未通过 2" },
+    "verifiedTime": { "title": "认证时间", "type": ["string", "null"], "format": "date-time" },
+    "status": { "title": "账号状态", "type": ["string", "null"], "description": "1 正常 / 0 停用" },
+    "statusTime": { "title": "状态变更时间", "type": ["string", "null"], "format": "date-time" },
+    "delFlag": { "title": "删除标志", "type": ["string", "null"], "description": "1 正常 / 2 删除" },
+    "delTime": { "title": "删除时间", "type": ["string", "null"], "format": "date-time" },
+    "createBy": { "title": "创建者", "type": ["string", "null"] },
+    "createTime": { "title": "创建时间", "type": ["string", "null"], "format": "date-time" },
+    "updateBy": { "title": "更新者", "type": ["string", "null"] },
+    "updateTime": { "title": "更新时间", "type": ["string", "null"], "format": "date-time" }
+  }
+}

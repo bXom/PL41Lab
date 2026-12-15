@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pl41.example.com/schema/models/dto/UserRegisterGuestUser.json",
+  "title": "UserRegisterGuestUser",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["username", "phone", "password"],
+  "properties": {
+    "username": { "title": "用户账号", "type": "string", "minLength": 1 },
+    "nickname": { "title": "用户昵称", "type": ["string", "null"] },
+    "email": { "title": "用户邮箱", "type": ["string", "null"], "format": "email" },
+    "phone": { "title": "手机号码", "type": "string", "minLength": 1 },
+    "avatar": { "title": "头像地址", "type": ["string", "null"], "format": "uri" },
+    "password": { "title": "密码", "type": "string", "minLength": 1, "writeOnly": true },
+    "remark": { "title": "备注", "type": ["string", "null"] },
+    "createBy": { "title": "创建者", "type": ["string", "null"] }
+  }
+}

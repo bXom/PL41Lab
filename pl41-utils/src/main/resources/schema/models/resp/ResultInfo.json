@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pl41.example.com/schema/models/resp/ResultInfo.json",
+  "title": "ResultInfo",
+  "description": "通用响应结果；data 的具体结构由调用方决定。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["code", "msg", "timestamp"],
+  "properties": {
+    "code": { "title": "响应码", "type": ["integer", "null"] },
+    "msg": { "title": "响应信息", "type": ["string", "null"] },
+    "timestamp": { "title": "响应时间", "type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}$", "description": "格式 yyyy-MM-dd HH:mm:ss" },
+    "data": { "title": "响应数据" }
+  }
+}

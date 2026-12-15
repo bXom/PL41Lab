@@ -1,0 +1,70 @@
+{
+  "info": {
+    "_postman_id": "b9d5f3ad-2b5c-4b9d-9e04-1a2bf8e8cf41",
+    "name": "PL41Lab - Auth - Register Guest",
+    "description": "根据 UserConImpl.registerAsGuest 创建的访客注册接口。必填字段：username、phone、password。",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/auth",
+      "type": "string"
+    },
+    {
+      "key": "username",
+      "value": "guest_{{$timestamp}}",
+      "type": "string"
+    },
+    {
+      "key": "phone",
+      "value": "13800000000",
+      "type": "string"
+    },
+    {
+      "key": "password",
+      "value": "123456",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "注册访客",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"{{username}}\",\n  \"nickname\": \"访客用户\",\n  \"email\": \"guest@example.com\",\n  \"phone\": \"{{phone}}\",\n  \"avatar\": \"\",\n  \"password\": \"{{password}}\",\n  \"remark\": \"通过 Postman 注册\",\n  \"createBy\": \"postman\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/user/signin/guest",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "user",
+            "signin",
+            "guest"
+          ]
+        },
+        "description": "对应 UserConImpl.registerAsGuest：POST /user/signin/guest。通过网关访问时 baseUrl 为 http://localhost:8080/auth；直连认证服务时可改为 http://localhost:8081。"
+      },
+      "response": []
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pl41.example.com/schema/models/User.json",
+  "title": "User",
+  "description": "用户信息。",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "uuid": { "title": "用户 ID", "type": ["string", "null"] },
+    "username": { "title": "用户账号", "type": ["string", "null"] },
+    "nickname": { "title": "用户昵称", "type": ["string", "null"] },
+    "email": { "title": "用户邮箱", "type": ["string", "null"], "format": "email" },
+    "phone": { "title": "手机号码", "type": ["string", "null"] },
+    "avatar": { "title": "头像地址", "type": ["string", "null"], "format": "uri" },
+    "password": { "title": "密码", "type": ["string", "null"], "writeOnly": true },
+    "pwdUpdateDate": { "title": "密码更新时间", "type": ["string", "null"], "format": "date-time" },
+    "loginIp": { "title": "登录 IP", "type": ["string", "null"] },
+    "loginDate": { "title": "登录时间", "type": ["string", "null"], "format": "date-time" },
+    "remark": { "title": "备注", "type": ["string", "null"] },
+    "userRoleUuid": { "title": "用户角色 ID", "type": ["string", "null"] },
+    "entityUuid": { "title": "实名主体", "type": ["string", "null"] },
+    "status": { "title": "账号状态", "type": ["string", "null"], "description": "1 正常 / 0 停用" },
+    "statusTime": { "title": "状态变更时间", "type": ["string", "null"], "format": "date-time" },
+    "delFlag": { "title": "删除标志", "type": ["string", "null"], "description": "1 正常 / 2 删除" },
+    "delTime": { "title": "删除时间", "type": ["string", "null"], "format": "date-time" },
+    "createBy": { "title": "创建者", "type": ["string", "null"] },
+    "createTime": { "title": "创建时间", "type": ["string", "null"], "format": "date-time" },
+    "updateBy": { "title": "更新者", "type": ["string", "null"] },
+    "updateTime": { "title": "更新时间", "type": ["string", "null"], "format": "date-time" }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pl41.example.com/schema/models/resp/ResultCode.json",
+  "title": "ResultCode",
+  "description": "响应码枚举名称。",
+  "type": "string",
+  "enum": [
+    "ILLEGAL_UUID", "NOT_LOGIN", "USER_LOGIN_FAILED", "USER_ILLEGAL_PHONE",
+    "USER_ILLEGAL_SIGN_CODE", "USER_PASSWORD_FAILED", "USER_ILLEGAL_ENTITY_CODE",
+    "UNAUTHORIZED", "NOT_FOUND", "BAD_REQUEST_MSG", "SYSTEM_ERROR", "SUCCESS", "IS_NULL"
+  ]
+}

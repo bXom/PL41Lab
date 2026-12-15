@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pl41.example.com/schema/models/Role.json",
+  "title": "Role",
+  "description": "角色信息。",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "uuid": { "title": "角色 ID", "type": ["string", "null"] },
+    "roleNameVal": { "title": "角色中文名", "type": ["string", "null"] },
+    "roleNameKey": { "title": "角色英文名", "type": ["string", "null"] },
+    "status": { "title": "账号状态", "type": ["string", "null"], "description": "1 正常 / 0 停用" },
+    "statusTime": { "title": "状态变更时间", "type": ["string", "null"], "format": "date-time" },
+    "delFlag": { "title": "删除标志", "type": ["string", "null"], "description": "1 正常 / 2 删除" },
+    "delTime": { "title": "删除时间", "type": ["string", "null"], "format": "date-time" },
+    "createBy": { "title": "创建者", "type": ["string", "null"] },
+    "createTime": { "title": "创建时间", "type": ["string", "null"], "format": "date-time" },
+    "updateBy": { "title": "更新者", "type": ["string", "null"] },
+    "updateTime": { "title": "更新时间", "type": ["string", "null"], "format": "date-time" }
+  }
+}
