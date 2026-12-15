@@ -10,7 +10,7 @@ import com.bxom.pl41utils.exception.user.UserNameExistException;
 import com.bxom.pl41utils.exception.user.UserPasswordNotMatchException;
 import com.bxom.pl41utils.exception.user.UserPhoneExistException;
 import com.bxom.pl41utils.models.dto.UserLoginDTO;
-import com.bxom.pl41utils.models.dto.UserRegisterGuestUser;
+import com.bxom.pl41utils.models.dto.UserRegisterGuestUserDTO;
 import com.bxom.pl41utils.tools.StringTools;
 import com.bxom.pl41utils.tools.uuid.IdTools;
 import lombok.RequiredArgsConstructor;
@@ -29,7 +29,7 @@ public class UserServiceImpl implements UserServiceInter {
     private final RoleServiceImpl roleServiceImpl;
 
     @Override
-    public User registerAsGuest(UserRegisterGuestUser user) {
+    public User registerAsGuest(UserRegisterGuestUserDTO user) {
         // check username
         if (getByUsername(user.getUsername()) != null) {
             throw new UserNameExistException(user.getUsername().trim());

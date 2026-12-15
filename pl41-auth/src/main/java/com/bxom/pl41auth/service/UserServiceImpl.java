@@ -7,7 +7,7 @@ import com.bxom.pl41utils.exception.user.UserPhoneExistException;
 import com.bxom.pl41utils.feign.mysql.UserInter;
 import com.bxom.pl41utils.models.User;
 import com.bxom.pl41utils.models.dto.UserLoginDTO;
-import com.bxom.pl41utils.models.dto.UserRegisterGuestUser;
+import com.bxom.pl41utils.models.dto.UserRegisterGuestUserDTO;
 import com.bxom.pl41utils.models.resp.ResultCode;
 import com.bxom.pl41utils.models.resp.ResultInfo;
 import com.bxom.pl41utils.tools.JsonConvertUtil;
@@ -20,7 +20,7 @@ public class UserServiceImpl implements UserServiceInter {
     private final UserInter mysqlUserInter;
 
     @Override
-    public User registerAsGuest(UserRegisterGuestUser user) {
+    public User registerAsGuest(UserRegisterGuestUserDTO user) {
         ResultInfo<?> result = mysqlUserInter.registerAsGuest(user);
         if (result.getCode() == ResultCode.SUCCESS.getCode()) {
             return JsonConvertUtil.jsonToObject(JsonConvertUtil.objectToJson(result.getData()), User.class);

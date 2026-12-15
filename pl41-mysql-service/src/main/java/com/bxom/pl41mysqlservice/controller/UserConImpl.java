@@ -8,7 +8,7 @@ import com.bxom.pl41utils.enums.FuncEmitSource;
 import com.bxom.pl41utils.enums.FuncPermType;
 import com.bxom.pl41utils.enums.OperateType;
 import com.bxom.pl41utils.models.dto.UserLoginDTO;
-import com.bxom.pl41utils.models.dto.UserRegisterGuestUser;
+import com.bxom.pl41utils.models.dto.UserRegisterGuestUserDTO;
 import com.bxom.pl41utils.models.resp.ResultInfo;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -26,7 +26,7 @@ public class UserConImpl implements UserConInter {
     @LogAnno(title = "注册-访客", operateType = OperateType.INSERT)
     @UserPermAnno(funcPermType = FuncPermType.GUEST_USER, emitSource = FuncEmitSource.FEIGN_API)
     @PostMapping("/signin/guest")
-    public ResultInfo<User> registerAsGuest(@RequestBody UserRegisterGuestUser user) {
+    public ResultInfo<User> registerAsGuest(@RequestBody UserRegisterGuestUserDTO user) {
         return new ResultInfo<>(userServiceImpl.registerAsGuest(user));
     }
 

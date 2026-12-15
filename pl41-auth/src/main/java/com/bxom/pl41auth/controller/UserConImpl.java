@@ -8,7 +8,7 @@ import com.bxom.pl41utils.enums.FuncPermType;
 import com.bxom.pl41utils.enums.OperateType;
 import com.bxom.pl41utils.models.User;
 import com.bxom.pl41utils.models.dto.UserLoginDTO;
-import com.bxom.pl41utils.models.dto.UserRegisterGuestUser;
+import com.bxom.pl41utils.models.dto.UserRegisterGuestUserDTO;
 import com.bxom.pl41utils.models.req.LoginByAccountReq;
 import com.bxom.pl41utils.models.req.LoginByPhoneReq;
 import com.bxom.pl41utils.models.req.RegisterAsGuestReq;
@@ -30,7 +30,7 @@ public class UserConImpl implements UserConInter {
     @LogAnno(title = "注册-访客", operateType = OperateType.INSERT)
     @UserPermAnno(funcPermType = FuncPermType.GUEST_USER, emitSource = FuncEmitSource.OPEN_API)
     @PostMapping(value = "/signin/guest")
-    public ResultInfo<User> registerAsGuest(@Validated({RegisterAsGuestReq.class}) @RequestBody UserRegisterGuestUser user) {
+    public ResultInfo<User> registerAsGuest(@Validated({RegisterAsGuestReq.class}) @RequestBody UserRegisterGuestUserDTO user) {
         return new ResultInfo<>(userServiceImpl.registerAsGuest(user));
     }
 
