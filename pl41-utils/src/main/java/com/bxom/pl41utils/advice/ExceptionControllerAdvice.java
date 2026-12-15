@@ -1,6 +1,8 @@
 package com.bxom.pl41utils.advice;
 
+import com.bxom.pl41utils.exception.user.UserNameExistException;
 import com.bxom.pl41utils.exception.user.UserPasswordNotMatchException;
+import com.bxom.pl41utils.exception.user.UserPhoneExistException;
 import com.bxom.pl41utils.models.resp.ResultCode;
 import com.bxom.pl41utils.models.resp.ResultInfo;
 import jakarta.validation.ConstraintViolation;
@@ -29,6 +31,24 @@ public class ExceptionControllerAdvice {
         e.printStackTrace();
         return new ResultInfo<>("登录失败: account[" + e.getAccount() +
                 "], pass[" + e.getPass() + "]", ResultCode.USER_LOGIN_FAILED);
+    }
+
+    /**
+     * 注册失败-用户账号已注册
+     */
+    @ExceptionHandler(UserNameExistException.class)
+    public Object UserNameExistExceptionHandler(UserNameExistException e) {
+        e.printStackTrace();
+        return new ResultInfo<>("注册失败，用户账号已注册: username[" + e.getUsername() + "]", ResultCode.USER_ILLEGAL_USERNAME);
+    }
+
+    /**
+     * 注册失败-手机号已注册
+     */
+    @ExceptionHandler(UserPhoneExistException.class)
+    public Object UserPhoneExistExceptionHandler(UserPhoneExistException e) {
+        e.printStackTrace();
+        return new ResultInfo<>("注册失败，手机号已注册: phone[" + e.getPhone() + "]", ResultCode.USER_ILLEGAL_PHONE);
     }
 
     /**

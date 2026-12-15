@@ -1,21 +1,59 @@
 package com.bxom.pl41mysqlservice.service;
 
+import com.bxom.pl41mysqlservice.dao.UserDao;
 import com.bxom.pl41mysqlservice.mapper.UserMapper;
+import com.bxom.pl41mysqlservice.module.Role;
 import com.bxom.pl41mysqlservice.module.User;
 import com.bxom.pl41mysqlservice.module.UserExample;
 import com.bxom.pl41utils.exception.ServiceException;
+import com.bxom.pl41utils.exception.user.UserNameExistException;
 import com.bxom.pl41utils.exception.user.UserPasswordNotMatchException;
+import com.bxom.pl41utils.exception.user.UserPhoneExistException;
 import com.bxom.pl41utils.models.dto.UserLoginDTO;
+import com.bxom.pl41utils.models.dto.UserRegisterGuestUser;
+import com.bxom.pl41utils.tools.StringTools;
+import com.bxom.pl41utils.tools.uuid.IdTools;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.Date;
 import java.util.List;
 
+import static com.bxom.pl41utils.enums.UserRoleNameKey.GUEST_USER;
+
 @Service
 @RequiredArgsConstructor
 public class UserServiceImpl implements UserServiceInter {
     private final UserMapper userMapper;
+    private final UserDao userDao;
+    private final RoleServiceImpl roleServiceImpl;
+
+    @Override
+    public User registerAsGuest(UserRegisterGuestUser user) {
+        // check username
+        if (getByUsername(user.getUsername()) != null) {
+            throw new UserNameExistException(user.getUsername().trim());
+        }
+        // check phone
+        if (getByPhone(user.getPhone()) != null) {
+            throw new UserPhoneExistException(user.getPhone().trim());
+        }
+        // init
+        User insertVal = user.toUser(User.class);
+        Date date = new Date();
+        Role guestUserRole = roleServiceImpl.getRoleByNameKey(GUEST_USER.name());
+        if (guestUserRole == null) throw new ServiceException();
+        User sysAdmin = getSysAdmin();
+        insertVal.withUuid(IdTools.simpleUUID()).withPwdUpdateDate(date)
+                .withEntityUuid("-").withUserRoleUuid(guestUserRole.getUuid())
+                .withCreateBy(sysAdmin.getUuid()).withUpdateBy(sysAdmin.getUuid());
+        if (StringTools.isEmpty(insertVal.getNickname())) {
+            insertVal.withNickname(insertVal.getUsername());
+        }
+        int insertSize = userMapper.insertSelective(insertVal);
+        if (insertSize != 1) throw new ServiceException();
+        return userMapper.selectByPrimaryKey(insertVal.getUuid());
+    }
 
     @Override
     public User loginByAccount(UserLoginDTO user) {
@@ -56,5 +94,27 @@ public class UserServiceImpl implements UserServiceInter {
                 new User().withUuid(uuid).withLoginDate(new Date()));
         if (updateSize != 1) throw new ServiceException();
         return userMapper.selectByPrimaryKey(uuid);
+    }
+
+    private User getSysAdmin() {
+        return userDao.getSysAdmin();
+    }
+
+    private User getByUsername(String username) {
+        UserExample example = new UserExample();
+        example.createCriteria().andUsernameEqualTo(username.trim());
+        List<User> userList = userMapper.selectByExample(example);
+        if (userList.isEmpty()) return null;
+        if (userList.size() > 1) throw new ServiceException();
+        return userList.get(0);
+    }
+
+    private User getByPhone(String phone) {
+        UserExample example = new UserExample();
+        example.createCriteria().andPhoneEqualTo(phone.trim());
+        List<User> userList = userMapper.selectByExample(example);
+        if (userList.isEmpty()) return null;
+        if (userList.size() > 1) throw new ServiceException();
+        return userList.get(0);
     }
 }

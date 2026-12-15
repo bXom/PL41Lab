@@ -12,7 +12,7 @@ public class ResultSolver {
     }
 
     private static final List<Integer> ERR_CODE_ARR = Arrays.asList(ResultCode.ILLEGAL_UUID.getCode(),
-            ResultCode.USER_PASSWORD_FAILED.getCode(), ResultCode.USER_ILLEGAL_PHONE.getCode(),
+            ResultCode.USER_ILLEGAL_PASSWORD.getCode(), ResultCode.USER_ILLEGAL_PHONE.getCode(),
             ResultCode.USER_ILLEGAL_ENTITY_CODE.getCode(), ResultCode.BAD_REQUEST_MSG.getCode(),
             ResultCode.USER_ILLEGAL_SIGN_CODE.getCode(), ResultCode.USER_LOGIN_FAILED.getCode());
 
