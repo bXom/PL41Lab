@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://pl41.example.com/schema/models/dto/UserRegisterGuestUser.json",
-  "title": "UserRegisterGuestUser",
+  "$id": "https://pl41.example.com/schema/models/dto/UserRegisterGuestUserDTO.json",
+  "title": "UserRegisterGuestUserDTO",
   "type": "object",
   "additionalProperties": false,
   "required": ["username", "phone", "password"],

@@ -1,0 +1,77 @@
+package com.bxom.pl41mysqlservice.service;
+
+import com.bxom.pl41mysqlservice.mapper.EntityMapper;
+import com.bxom.pl41mysqlservice.mapper.UserMapper;
+import com.bxom.pl41mysqlservice.module.*;
+import com.bxom.pl41utils.exception.ServiceException;
+import com.bxom.pl41utils.exception.entity.EntityCodeExistException;
+import com.bxom.pl41utils.exception.entity.EntityNameExistException;
+import com.bxom.pl41utils.exception.user.UserNameExistException;
+import com.bxom.pl41utils.exception.user.UserPhoneExistException;
+import com.bxom.pl41utils.models.dto.EntityRegisterUserDTO;
+import com.bxom.pl41utils.tools.uuid.IdTools;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+
+import static com.bxom.pl41utils.enums.UserRoleNameKey.ENTITY_ADMIN;
+
+@Service
+@RequiredArgsConstructor
+public class EntityServiceImpl implements EntityServiceInter {
+    private final EntityMapper entityMapper;
+    private final UserMapper userMapper;
+    private final UserServiceImpl userServiceImpl;
+    private final RoleServiceImpl roleServiceImpl;
+
+    @Override
+    @Transactional
+    public User entityRegisterUser(EntityRegisterUserDTO user) {
+        if (userServiceImpl.getByUsername(user.getUsername()) != null) {
+            throw new UserNameExistException(user.getUsername().trim());
+        }
+        if (userServiceImpl.getByPhone(user.getEntityPhone()) != null) {
+            throw new UserPhoneExistException(user.getEntityPhone().trim());
+        }
+        if (getByEntityName(user.getEntityName()) != null) {
+            throw new EntityNameExistException(user.getEntityName().trim());
+        }
+        if (getByEntityCode(user.getEntityCode()) != null) {
+            throw new EntityCodeExistException(user.getEntityCode().trim());
+        }
+        // init info
+        User sysAdmin = userServiceImpl.getSysAdmin();
+        Entity insertEntity = user.toEntity(Entity.class).withUuid(IdTools.simpleUUID())
+                .withCreateBy(sysAdmin.getUuid()).withUpdateBy(sysAdmin.getUuid());
+        Role entityAdmin = roleServiceImpl.getRoleByNameKey(ENTITY_ADMIN.name());
+        User insertUser = user.toUser(User.class).withUuid(IdTools.simpleUUID())
+                .withPhone(insertEntity.getPhone()).withNickname(insertEntity.getName())
+                .withUserRoleUuid(entityAdmin.getUuid()).withEntityUuid(insertEntity.getUuid())
+                .withCreateBy(sysAdmin.getUuid()).withUpdateBy(sysAdmin.getUuid());
+        int insertEntitySize = entityMapper.insertSelective(insertEntity);
+        if (insertEntitySize != 1) throw new ServiceException();
+        int insertUserSize = userMapper.insertSelective(insertUser);
+        if (insertUserSize != 1) throw new ServiceException();
+        return userMapper.selectByPrimaryKey(insertUser.getUuid());
+    }
+
+    public Entity getByEntityName(String entityName) {
+        EntityExample example = new EntityExample();
+        example.createCriteria().andNameEqualTo(entityName.trim());
+        List<Entity> entityList = entityMapper.selectByExample(example);
+        if (entityList.isEmpty()) return null;
+        if (entityList.size() > 1) throw new ServiceException();
+        return entityList.get(0);
+    }
+
+    public Entity getByEntityCode(String entityCode) {
+        EntityExample example = new EntityExample();
+        example.createCriteria().andCodeEqualTo(entityCode.trim());
+        List<Entity> entityList = entityMapper.selectByExample(example);
+        if (entityList.isEmpty()) return null;
+        if (entityList.size() > 1) throw new ServiceException();
+        return entityList.get(0);
+    }
+}

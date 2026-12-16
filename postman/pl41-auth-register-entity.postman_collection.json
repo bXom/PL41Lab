@@ -1,0 +1,69 @@
+{
+  "info": {
+    "_postman_id": "5d8e4d4a-7d2c-4d80-9f96-4e1a4c5e6b28",
+    "name": "PL41Lab - Auth - Register Entity",
+    "description": "根据 EntityConImpl.entityRegisterUser 创建的主体注册接口。必填字段：entityName、entityType、entityCode、entityRegionCode、entityLegalRepresent、entityPhone、username、password。",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/auth",
+      "type": "string"
+    },
+    {
+      "key": "username",
+      "value": "entity_admin_{{$timestamp}}",
+      "type": "string"
+    },
+    {
+      "key": "password",
+      "value": "123456",
+      "type": "string"
+    },
+    {
+      "key": "entityPhone",
+      "value": "13800000000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "注册主体",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"entityName\": \"示例科技有限公司\",\n  \"entityType\": \"1\",\n  \"entityCode\": \"91110000000000000X\",\n  \"entityRegionCode\": \"110000\",\n  \"entityAddress\": \"北京市东城区示例路 1 号\",\n  \"entityLegalRepresent\": \"张三\",\n  \"entityPhone\": \"{{entityPhone}}\",\n  \"entityEmail\": \"contact@example.com\",\n  \"username\": \"{{username}}\",\n  \"password\": \"{{password}}\",\n  \"remark\": \"通过 Postman 注册主体\",\n  \"createBy\": \"postman\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/entity/signin",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "entity",
+            "signin"
+          ]
+        },
+        "description": "对应 EntityConImpl.entityRegisterUser：POST /entity/signin。通过网关访问时 baseUrl 为 http://localhost:8080/auth；直连认证服务时可改为 http://localhost:8081。"
+      },
+      "response": []
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pl41.example.com/schema/models/dto/EntityRegisterUserDTO.json",
+  "title": "EntityRegisterUserDTO",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "entityName",
+    "entityType",
+    "entityCode",
+    "entityRegionCode",
+    "entityLegalRepresent",
+    "entityPhone",
+    "username",
+    "password"
+  ],
+  "properties": {
+    "entityName": { "title": "主体名", "type": "string", "minLength": 1 },
+    "entityType": { "title": "主体类型", "type": "string", "minLength": 1, "description": "自然人 0 / 企业法人 1" },
+    "entityCode": { "title": "身份证号或统一社会信用代码", "type": "string", "minLength": 1 },
+    "entityRegionCode": { "title": "行政区划代码", "type": "string", "minLength": 1 },
+    "entityAddress": { "title": "详细地址", "type": ["string", "null"] },
+    "entityLegalRepresent": { "title": "法定代表人或联系人", "type": "string", "minLength": 1 },
+    "entityPhone": { "title": "联系电话", "type": "string", "minLength": 1 },
+    "entityEmail": { "title": "邮箱", "type": ["string", "null"], "format": "email" },
+    "username": { "title": "用户账号", "type": "string", "minLength": 1 },
+    "password": { "title": "密码", "type": "string", "minLength": 1, "writeOnly": true },
+    "remark": { "title": "备注", "type": ["string", "null"] },
+    "createBy": { "title": "创建者", "type": ["string", "null"] }
+  }
+}

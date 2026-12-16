@@ -1,5 +1,7 @@
 package com.bxom.pl41utils.advice;
 
+import com.bxom.pl41utils.exception.entity.EntityCodeExistException;
+import com.bxom.pl41utils.exception.entity.EntityNameExistException;
 import com.bxom.pl41utils.exception.user.UserNameExistException;
 import com.bxom.pl41utils.exception.user.UserPasswordNotMatchException;
 import com.bxom.pl41utils.exception.user.UserPhoneExistException;
@@ -49,6 +51,24 @@ public class ExceptionControllerAdvice {
     public Object UserPhoneExistExceptionHandler(UserPhoneExistException e) {
         e.printStackTrace();
         return new ResultInfo<>("注册失败，手机号已注册: phone[" + e.getPhone() + "]", ResultCode.USER_ILLEGAL_PHONE);
+    }
+
+    /**
+     * 注册失败-主体名已注册
+     */
+    @ExceptionHandler(EntityNameExistException.class)
+    public Object EntityNameExistExceptionHandler(EntityNameExistException e) {
+        e.printStackTrace();
+        return new ResultInfo<>("注册失败，主体名已注册: name[" + e.getName() + "]", ResultCode.ENTITY_ILLEGAL_NAME);
+    }
+
+    /**
+     * 注册失败-主体编码已注册
+     */
+    @ExceptionHandler(EntityCodeExistException.class)
+    public Object EntityCodeExistExceptionHandler(EntityCodeExistException e) {
+        e.printStackTrace();
+        return new ResultInfo<>("注册失败，主体编码已注册: code[" + e.getCode() + "]", ResultCode.ENTITY_ILLEGAL_CODE);
     }
 
     /**

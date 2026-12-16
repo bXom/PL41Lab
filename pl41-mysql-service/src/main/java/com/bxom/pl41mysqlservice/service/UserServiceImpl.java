@@ -96,11 +96,11 @@ public class UserServiceImpl implements UserServiceInter {
         return userMapper.selectByPrimaryKey(uuid);
     }
 
-    private User getSysAdmin() {
+    public User getSysAdmin() {
         return userDao.getSysAdmin();
     }
 
-    private User getByUsername(String username) {
+    public User getByUsername(String username) {
         UserExample example = new UserExample();
         example.createCriteria().andUsernameEqualTo(username.trim());
         List<User> userList = userMapper.selectByExample(example);
@@ -109,7 +109,7 @@ public class UserServiceImpl implements UserServiceInter {
         return userList.get(0);
     }
 
-    private User getByPhone(String phone) {
+    public User getByPhone(String phone) {
         UserExample example = new UserExample();
         example.createCriteria().andPhoneEqualTo(phone.trim());
         List<User> userList = userMapper.selectByExample(example);
