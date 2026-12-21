@@ -66,7 +66,7 @@ public class UserServiceImpl implements UserServiceInter {
         } else if (userList.size() != 1) {
             throw new ServiceException();
         }
-        return userList.get(0);
+        return updateUserLoginRecord(userList.get(0).getUuid());
     }
 
     // TODO: check verifyCode
