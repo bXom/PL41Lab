@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 
 @Component
 @FeignClient(name = "pl41-mysql-service", contextId = "mysql-user",
-        url = "${pl41.mysql-service.url}", path = "/user", fallbackFactory = UserFallbackFactory.class)
+        path = "/user", fallbackFactory = UserFallbackFactory.class)
 public interface UserInter {
     @PostMapping("/signin/guest")
     ResultInfo<?> registerAsGuest(@RequestBody UserRegisterGuestUserDTO user);

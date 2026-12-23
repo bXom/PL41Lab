@@ -2,15 +2,32 @@ server:
   port: 8082
 
 spring:
+  profiles:
+    # 环境配置
+    active: deploy
   application:
     name: pl41-mysql-service
   cloud:
+    nacos:
+      discovery:
+        # 服务注册地址
+        server-addr: 127.0.0.1:8848
+      config:
+        # 配置中心地址
+        server-addr: 127.0.0.1:8848
     sentinel:
       # 取消控制台懒加载
       eager: true
       transport:
         # 控制台地址
         dashboard: 127.0.0.1:8718
+  config:
+    # 配置文件格式
+    file-extension: yml
+    import:
+      - nacos:application.${spring.config.file-extension}
+      - nacos:${spring.application.name}-${spring.profiles.active}.${spring.config.file-extension}
+
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
     url: jdbc:mysql://127.0.0.1:3306/pl41?zeroDateTimeBehavior=CONVERT_TO_NULL
@@ -64,6 +81,7 @@ spring:
         reset-enable: false
         login-username: admin
         login-password: 123456
+
 pl41:
   mysql-service:
     url: http://127.0.0.1:8082

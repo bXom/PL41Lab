@@ -2,26 +2,34 @@ server:
   port: 8080
 
 spring:
+  profiles:
+    # 环境配置
+    active: deploy
   main:
     web-application-type: reactive
   application:
     name: pl41-gateway
   cloud:
+    nacos:
+      discovery:
+        # 服务注册地址
+        server-addr: 127.0.0.1:8848
+      config:
+        # 配置中心地址
+        server-addr: 127.0.0.1:8848
     gateway:
       server:
         webflux:
           routes:
             # 认证中心
             - id: pl41-auth
-#              uri: lb://pl41-auth
-              uri: http://localhost:8081
+              uri: lb://pl41-auth
               predicates:
                 - Path=/auth/**
               filters:
                 - StripPrefix=1
             - id: pl41-webapi
-#              uri: lb://pl41-webapi
-              uri: http://localhost:8083
+              uri: lb://pl41-webapi
               predicates:
                 - Path=/api/**
               filters:
@@ -32,3 +40,24 @@ spring:
       transport:
         # 控制台地址
         dashboard: 127.0.0.1:8718
+      # nacos配置持久化
+      datasource:
+        ds1:
+          nacos:
+            server-addr: 127.0.0.1:8848
+            dataId: sentinel-pl41-gateway
+            groupId: DEFAULT_GROUP
+            data-type: json
+            rule-type: gw-flow
+  config:
+    # 配置文件格式
+    file-extension: yml
+    import:
+      - nacos:application.${spring.config.file-extension}
+      - nacos:${spring.application.name}-${spring.profiles.active}.${spring.config.file-extension}
+
+#pl41:
+#  jwt:
+#    secret: ${PL41_JWT_SECRET:change-this-development-secret}
+#  auth:
+#    whitelist: /auth/user/signin/guest,/auth/entity/signin,/auth/user/login/account,/auth/user/login/phone

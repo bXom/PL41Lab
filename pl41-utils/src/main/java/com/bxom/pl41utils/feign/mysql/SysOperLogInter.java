@@ -7,7 +7,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
 @Component
-@FeignClient(name = "pl41-mysql-service", url = "${pl41.mysql-service.url}", contextId = "mysql-sys-oper-log", path = "/sys/oper/log")
+@FeignClient(name = "pl41-mysql-service", contextId = "mysql-sys-oper-log",
+        path = "/sys/oper/log")
 public interface SysOperLogInter {
     /**
      * 新增日志信息 SysOperLog
