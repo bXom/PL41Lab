@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pl41.example.com/schema/models/vo/UserLoginVO.json",
+  "title": "UserLoginVO",
+  "description": "用户登录视图对象。",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "accessToken": { "title": "访问令牌", "type": ["string", "null"] },
+    "expiresIn": { "title": "有效期", "type": "integer", "minimum": 0 },
+    "userInfo": { "title": "用户信息", "anyOf": [{ "$ref": "UserVO.json" }, { "type": "null" }] },
+    "entityInfo": { "title": "主体信息", "anyOf": [{ "$ref": "EntityVO.json" }, { "type": "null" }] }
+  }
+}
