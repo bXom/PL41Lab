@@ -11,7 +11,9 @@ import com.bxom.pl41utils.exception.user.UserPasswordNotMatchException;
 import com.bxom.pl41utils.exception.user.UserPhoneExistException;
 import com.bxom.pl41utils.models.dto.UserLoginDTO;
 import com.bxom.pl41utils.models.dto.UserRegisterGuestUserDTO;
+import com.bxom.pl41utils.models.vo.UserLoginVO;
 import com.bxom.pl41utils.tools.StringTools;
+import com.bxom.pl41utils.tools.TokenService;
 import com.bxom.pl41utils.tools.uuid.IdTools;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -27,6 +29,7 @@ public class UserServiceImpl implements UserServiceInter {
     private final UserMapper userMapper;
     private final UserDao userDao;
     private final RoleServiceImpl roleServiceImpl;
+    private final TokenService tokenService;
 
     @Override
     public User registerAsGuest(UserRegisterGuestUserDTO user) {
@@ -56,7 +59,7 @@ public class UserServiceImpl implements UserServiceInter {
     }
 
     @Override
-    public User loginByAccount(UserLoginDTO user) {
+    public UserLoginVO loginByAccount(UserLoginDTO user) {
         UserExample example = new UserExample();
         example.createCriteria().andUsernameEqualTo(user.getUsername())
                 .andPasswordEqualTo(user.getPassword());
@@ -66,12 +69,14 @@ public class UserServiceImpl implements UserServiceInter {
         } else if (userList.size() != 1) {
             throw new ServiceException();
         }
-        return updateUserLoginRecord(userList.get(0).getUuid());
+        UserLoginVO userLoginVO = updateUserLoginRecord(userList.get(0).getUuid(), "-");
+        tokenService.createToken(userLoginVO);
+        return userLoginVO;
     }
 
     // TODO: check verifyCode
     @Override
-    public User loginByPhone(UserLoginDTO user) {
+    public UserLoginVO loginByPhone(UserLoginDTO user) {
         UserExample example = new UserExample();
         example.createCriteria().andPhoneEqualTo(user.getPhone());
         List<User> userList = searchByExample(example);
@@ -80,7 +85,9 @@ public class UserServiceImpl implements UserServiceInter {
         } else if (userList.size() != 1) {
             throw new ServiceException();
         }
-        return updateUserLoginRecord(userList.get(0).getUuid());
+        UserLoginVO userLoginVO = updateUserLoginRecord(userList.get(0).getUuid(), "-");
+        tokenService.createToken(userLoginVO);
+        return userLoginVO;
     }
 
     @Override
@@ -89,11 +96,11 @@ public class UserServiceImpl implements UserServiceInter {
     }
 
     @Override
-    public User updateUserLoginRecord(String uuid) {
+    public UserLoginVO updateUserLoginRecord(String uuid, String ip) {
         int updateSize = userMapper.updateByPrimaryKeySelective(
-                new User().withUuid(uuid).withLoginDate(new Date()));
+                new User().withUuid(uuid).withLoginDate(new Date()).withLoginIp(ip));
         if (updateSize != 1) throw new ServiceException();
-        return userMapper.selectByPrimaryKey(uuid);
+        return userDao.getUserLoginVOByUuid(uuid);
     }
 
     public User getSysAdmin() {

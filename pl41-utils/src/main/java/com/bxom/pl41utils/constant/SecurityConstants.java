@@ -2,15 +2,14 @@ package com.bxom.pl41utils.constant;
 
 /**
  * 权限相关通用常量
- * 
+ *
  * @author ruoyi
  */
-public class SecurityConstants
-{
+public class SecurityConstants {
     /**
      * 用户ID字段
      */
-    public static final String DETAILS_USER_ID = "user_id";
+    public static final String DETAILS_USER_ID = "userUuid";
 
     /**
      * 用户名字段
@@ -35,7 +34,8 @@ public class SecurityConstants
     /**
      * 用户标识
      */
-    public static final String USER_KEY = "user_key";
+//    public static final String USER_KEY = "user_key";
+    public static final String USER_TOKEN = "userToken";
 
     /**
      * 登录用户

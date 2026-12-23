@@ -13,6 +13,7 @@ import com.bxom.pl41utils.models.req.LoginByAccountReq;
 import com.bxom.pl41utils.models.req.LoginByPhoneReq;
 import com.bxom.pl41utils.models.req.RegisterAsGuestReq;
 import com.bxom.pl41utils.models.resp.ResultInfo;
+import com.bxom.pl41utils.models.vo.UserLoginVO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -38,7 +39,7 @@ public class UserConImpl implements UserConInter {
     @LogAnno(title = "登录-账密", operateType = OperateType.SEARCH)
     @UserPermAnno(funcPermType = FuncPermType.GUEST_USER, emitSource = FuncEmitSource.OPEN_API)
     @PostMapping(value = "/login/account")
-    public ResultInfo<User> loginByAccount(@Validated({LoginByAccountReq.class}) @RequestBody UserLoginDTO user) {
+    public ResultInfo<UserLoginVO> loginByAccount(@Validated({LoginByAccountReq.class}) @RequestBody UserLoginDTO user) {
         return new ResultInfo<>(userServiceImpl.loginByAccount(user));
     }
 
@@ -46,7 +47,7 @@ public class UserConImpl implements UserConInter {
     @LogAnno(title = "登录-手机验证码", operateType = OperateType.SEARCH)
     @UserPermAnno(funcPermType = FuncPermType.GUEST_USER, emitSource = FuncEmitSource.OPEN_API)
     @PostMapping(value = "/login/phone")
-    public ResultInfo<User> loginByPhone(@Validated({LoginByPhoneReq.class}) @RequestBody UserLoginDTO user) {
+    public ResultInfo<UserLoginVO> loginByPhone(@Validated({LoginByPhoneReq.class}) @RequestBody UserLoginDTO user) {
         return new ResultInfo<>(userServiceImpl.loginByPhone(user));
     }
 }

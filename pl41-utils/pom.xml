@@ -66,6 +66,12 @@
             <scope>provided</scope>
         </dependency>
 
+        <!-- Jwt -->
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt</artifactId>
+        </dependency>
+
         <!-- 数据校验 -->
         <dependency>
             <groupId>org.springframework.boot</groupId>

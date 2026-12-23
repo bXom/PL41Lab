@@ -4,17 +4,18 @@ import com.bxom.pl41mysqlservice.module.User;
 import com.bxom.pl41mysqlservice.module.UserExample;
 import com.bxom.pl41utils.models.dto.UserLoginDTO;
 import com.bxom.pl41utils.models.dto.UserRegisterGuestUserDTO;
+import com.bxom.pl41utils.models.vo.UserLoginVO;
 
 import java.util.List;
 
 public interface UserServiceInter {
     User registerAsGuest(UserRegisterGuestUserDTO user);
 
-    User loginByAccount(UserLoginDTO user);
+    UserLoginVO loginByAccount(UserLoginDTO user);
 
-    User loginByPhone(UserLoginDTO user);
+    UserLoginVO loginByPhone(UserLoginDTO user);
 
     List<User> searchByExample(UserExample example);
 
-    User updateUserLoginRecord(String uuid);
+    UserLoginVO updateUserLoginRecord(String uuid, String ip);
 }

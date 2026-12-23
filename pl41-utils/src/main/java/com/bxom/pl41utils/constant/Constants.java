@@ -2,11 +2,13 @@ package com.bxom.pl41utils.constant;
 
 /**
  * 通用常量信息
- * 
+ *
  * @author ruoyi
  */
-public class Constants
-{
+public class Constants {
+    public static final String REQ_HEAD_USER_INFO = "X-PL41-User-Info";
+
+    public static final String BEARER_PREFIX = "Bearer ";
     /**
      * UTF-8 字符集
      */
@@ -130,24 +132,23 @@ public class Constants
     /**
      * 自动识别json对象白名单配置（仅允许解析的包名，范围越小越安全）
      */
-    public static final String[] JSON_WHITELIST_STR = { "com.ruoyi" };
+    public static final String[] JSON_WHITELIST_STR = {"com.ruoyi"};
 
     /**
      * 定时任务白名单配置（仅允许访问的包名，如其他需要可以自行添加）
      */
-    public static final String[] JOB_WHITELIST_STR = { "com.ruoyi.job.task" };
+    public static final String[] JOB_WHITELIST_STR = {"com.ruoyi.job.task"};
 
     /**
      * 定时任务违规的字符
      */
-    public static final String[] JOB_ERROR_STR = { "java.net.URL", "javax.naming.InitialContext", "org.yaml.snakeyaml",
-            "org.springframework", "org.apache", "com.ruoyi.common.core.utils.file" };
+    public static final String[] JOB_ERROR_STR = {"java.net.URL", "javax.naming.InitialContext", "org.yaml.snakeyaml",
+            "org.springframework", "org.apache", "com.ruoyi.common.core.utils.file"};
 
     /**
      * 部门相关常量
      */
-    public static class Dept
-    {
+    public static class Dept {
         /**
          * 全部数据权限
          */
