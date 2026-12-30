@@ -61,7 +61,7 @@
             "signin"
           ]
         },
-        "description": "对应 EntityConImpl.entityRegisterUser：POST /entity/signin。通过网关访问时 baseUrl 为 http://localhost:8080/auth；直连认证服务时可改为 http://localhost:8081。"
+        "description": "对应 EntityConImpl.entityRegisterUser：POST /entity/signin（当前控制器使用 @RequestMapping(\"/signin\")，集合按注册接口语义使用 POST）。通过网关访问时 baseUrl 为 http://localhost:8080/auth；直连认证服务时可改为 http://localhost:8081。"
       },
       "response": []
     }

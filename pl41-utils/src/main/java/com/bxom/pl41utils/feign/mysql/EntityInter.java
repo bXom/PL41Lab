@@ -7,6 +7,9 @@ import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.stereotype.Component;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
+
+import static com.bxom.pl41utils.constant.Constants.REQ_HEAD_USER_INFO;
 
 @Component
 @FeignClient(name = "pl41-mysql-service", contextId = "mysql-entity",
@@ -16,5 +19,6 @@ public interface EntityInter {
     ResultInfo<?> entityRegisterUser(@RequestBody EntityRegisterUserDTO user);
 
     @PostMapping("/user/add")
-    ResultInfo<?> addEntityByGuestUser(@RequestBody EntityInsertDTO entity);
+    ResultInfo<?> addEntityByGuestUser(@RequestBody EntityInsertDTO entity,
+                                       @RequestHeader(REQ_HEAD_USER_INFO) String user);
 }

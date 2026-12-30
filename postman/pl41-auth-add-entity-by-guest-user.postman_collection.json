@@ -1,0 +1,70 @@
+{
+  "info": {
+    "_postman_id": "8c3f0b4e-6a91-4d2e-9f7c-5b3e1a2d4f60",
+    "name": "PL41Lab - Auth - Add Entity By Guest User",
+    "description": "根据 EntityConImpl.addEntityByGuestUser 创建的访客用户新增主体接口。必填字段：name、type、code、regionCode、legalRepresent、phone。",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/auth",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "phone",
+      "value": "13800000000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "访客用户新增主体",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "token",
+            "value": "{{token}}",
+            "description": "填写登录接口返回的 accessToken；网关据此注入当前访客用户信息。"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"示例科技有限公司\",\n  \"type\": \"1\",\n  \"code\": \"91110000000000000X\",\n  \"regionCode\": \"110000\",\n  \"address\": \"北京市东城区示例路 1 号\",\n  \"legalRepresent\": \"张三\",\n  \"phone\": \"{{phone}}\",\n  \"email\": \"contact@example.com\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/entity/user/add",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "entity",
+            "user",
+            "add"
+          ]
+        },
+        "description": "对应 EntityConImpl.addEntityByGuestUser：POST /entity/user/add。通过网关访问时 baseUrl 为 http://localhost:8080/auth，并需要填写 token 变量；直连认证服务时可改为 http://localhost:8081，但需自行提供 X-PL41-User-Info 请求头。"
+      },
+      "response": []
+    }
+  ]
+}

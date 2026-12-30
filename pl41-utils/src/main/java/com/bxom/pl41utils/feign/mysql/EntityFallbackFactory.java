@@ -1,5 +1,6 @@
 package com.bxom.pl41utils.feign.mysql;
 
+import com.bxom.pl41utils.models.dto.EntityInsertDTO;
 import com.bxom.pl41utils.models.dto.EntityRegisterUserDTO;
 import com.bxom.pl41utils.models.resp.ResultCode;
 import com.bxom.pl41utils.models.resp.ResultInfo;
@@ -22,6 +23,11 @@ public class EntityFallbackFactory implements FallbackFactory<EntityInter> {
         return new EntityInter() {
             @Override
             public ResultInfo<?> entityRegisterUser(EntityRegisterUserDTO user) {
+                return new ResultInfo<>(ResultCode.SYSTEM_ERROR);
+            }
+
+            @Override
+            public ResultInfo<?> addEntityByGuestUser(EntityInsertDTO entity, String user) {
                 return new ResultInfo<>(ResultCode.SYSTEM_ERROR);
             }
         };

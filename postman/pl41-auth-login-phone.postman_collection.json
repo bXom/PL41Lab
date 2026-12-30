@@ -1,0 +1,65 @@
+{
+  "info": {
+    "_postman_id": "7e4b2a90-1c63-4d8f-b5a7-9e2c6f104d38",
+    "name": "PL41Lab - Auth - Login By Phone",
+    "description": "根据 UserConImpl.loginByPhone 创建的手机号验证码登录接口。必填字段：phone、verifyCode。",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/auth",
+      "type": "string"
+    },
+    {
+      "key": "phone",
+      "value": "13800000000",
+      "type": "string"
+    },
+    {
+      "key": "verifyCode",
+      "value": "123456",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "手机号登录",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"phone\": \"{{phone}}\",\n  \"verifyCode\": \"{{verifyCode}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/user/login/phone",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "user",
+            "login",
+            "phone"
+          ]
+        },
+        "description": "对应 UserConImpl.loginByPhone：POST /user/login/phone。当前服务代码标记了 verifyCode 校验字段，但 UserServiceImpl 中仍保留 TODO: check verifyCode；请替换为实际验证码。登录成功后响应 data 为 UserLoginVO。通过网关访问时 baseUrl 为 http://localhost:8080/auth；直连认证服务时可改为 http://localhost:8081。"
+      },
+      "response": []
+    }
+  ]
+}

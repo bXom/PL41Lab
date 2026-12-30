@@ -8,12 +8,15 @@ import com.bxom.pl41utils.exception.entity.EntityCodeExistException;
 import com.bxom.pl41utils.exception.entity.EntityNameExistException;
 import com.bxom.pl41utils.exception.user.UserNameExistException;
 import com.bxom.pl41utils.exception.user.UserPhoneExistException;
+import com.bxom.pl41utils.models.dto.EntityInsertDTO;
 import com.bxom.pl41utils.models.dto.EntityRegisterUserDTO;
+import com.bxom.pl41utils.models.vo.UserLoginVO;
 import com.bxom.pl41utils.tools.uuid.IdTools;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Collections;
 import java.util.List;
 
 import static com.bxom.pl41utils.enums.UserRoleNameKey.ENTITY_ADMIN;
@@ -45,7 +48,8 @@ public class EntityServiceImpl implements EntityServiceInter {
         User sysAdmin = userServiceImpl.getSysAdmin();
         Entity insertEntity = user.toEntity(Entity.class).withUuid(IdTools.simpleUUID())
                 .withCreateBy(sysAdmin.getUuid()).withUpdateBy(sysAdmin.getUuid());
-        Role entityAdmin = roleServiceImpl.getRoleByNameKey(ENTITY_ADMIN.name());
+        Role entityAdmin = roleServiceImpl.getRoleByNameKey(
+                Collections.singletonList(ENTITY_ADMIN.name())).get(0);
         User insertUser = user.toUser(User.class).withUuid(IdTools.simpleUUID())
                 .withPhone(insertEntity.getPhone()).withNickname(insertEntity.getName())
                 .withUserRoleUuid(entityAdmin.getUuid()).withEntityUuid(insertEntity.getUuid())
@@ -55,6 +59,24 @@ public class EntityServiceImpl implements EntityServiceInter {
         int insertUserSize = userMapper.insertSelective(insertUser);
         if (insertUserSize != 1) throw new ServiceException();
         return userMapper.selectByPrimaryKey(insertUser.getUuid());
+    }
+
+    @Override
+    @Transactional
+    public Entity addEntityByGuestUser(EntityInsertDTO entity, UserLoginVO userInfo) {
+        if (getByEntityName(entity.getName()) != null) {
+            throw new EntityNameExistException(entity.getName().trim());
+        }
+        if (getByEntityCode(entity.getCode()) != null) {
+            throw new EntityCodeExistException(entity.getCode().trim());
+        }
+        User sysAdmin = userServiceImpl.getSysAdmin();
+        Entity insertVal = entity.toEntity(Entity.class).withUuid(IdTools.simpleUUID())
+                .withCreateBy(sysAdmin.getUuid()).withUpdateBy(sysAdmin.getUuid());
+        int insertEntitySize = entityMapper.insertSelective(insertVal);
+        if (insertEntitySize != 1) throw new ServiceException();
+        userServiceImpl.changeUserRole2EntityAdmin(userInfo.getUserInfo().getUuid(), insertVal.getUuid());
+        return entityMapper.selectByPrimaryKey(insertVal.getUuid());
     }
 
     public Entity getByEntityName(String entityName) {

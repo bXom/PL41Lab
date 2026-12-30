@@ -18,4 +18,6 @@ public interface UserServiceInter {
     List<User> searchByExample(UserExample example);
 
     UserLoginVO updateUserLoginRecord(String uuid, String ip);
+
+    UserLoginVO changeUserRole2EntityAdmin(String userUuid, String entityUuid);
 }

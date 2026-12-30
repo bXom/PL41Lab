@@ -40,8 +40,7 @@ public class JwtUtils {
      * @return 令牌
      */
     public static String createToken(Map<String, Object> claims) {
-        String token = Jwts.builder().claims(claims).signWith(KEY, Jwts.SIG.HS512).compact();
-        return token;
+        return Jwts.builder().claims(claims).signWith(KEY, Jwts.SIG.HS512).compact();
     }
 
     /**

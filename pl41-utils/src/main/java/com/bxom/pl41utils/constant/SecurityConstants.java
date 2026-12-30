@@ -15,6 +15,7 @@ public class SecurityConstants {
      * 用户名字段
      */
     public static final String DETAILS_USERNAME = "username";
+    public static final String USER_INFO = "userInfo";
 
     /**
      * 授权信息字段
@@ -36,6 +37,7 @@ public class SecurityConstants {
      */
 //    public static final String USER_KEY = "user_key";
     public static final String USER_TOKEN = "userToken";
+    public static final String ACCESS_TOKEN = "token";
 
     /**
      * 登录用户

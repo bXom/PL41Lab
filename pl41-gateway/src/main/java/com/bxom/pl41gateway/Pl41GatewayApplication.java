@@ -2,8 +2,10 @@ package com.bxom.pl41gateway;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.cloud.openfeign.EnableFeignClients;
 
-@SpringBootApplication
+@SpringBootApplication(scanBasePackages = {"com.bxom.pl41gateway", "com.bxom.pl41utils"})
+@EnableFeignClients(basePackages = "com.bxom.pl41utils.feign")
 public class Pl41GatewayApplication {
 
     public static void main(String[] args) {

@@ -6,6 +6,7 @@ import com.bxom.pl41mysqlservice.module.RoleExample;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.Collections;
 import java.util.List;
 
 @Service
@@ -14,11 +15,11 @@ public class RoleServiceImpl implements RoleServiceInter {
     private final RoleMapper roleMapper;
 
     @Override
-    public Role getRoleByNameKey(String nameKey) {
+    public List<Role> getRoleByNameKey(List<String> nameKeyList) {
         RoleExample roleExample = new RoleExample();
-        roleExample.createCriteria().andRoleNameKeyEqualTo(nameKey);
+        roleExample.createCriteria().andRoleNameKeyIn(nameKeyList);
         List<Role> resultList = roleMapper.selectByExample(roleExample);
-        if (resultList.isEmpty()) return null;
-        return resultList.get(0);
+        if (resultList.isEmpty()) return Collections.emptyList();
+        return resultList;
     }
 }

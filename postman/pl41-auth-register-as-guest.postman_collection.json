@@ -2,7 +2,7 @@
   "info": {
     "_postman_id": "b9d5f3ad-2b5c-4b9d-9e04-1a2bf8e8cf41",
     "name": "PL41Lab - Auth - Register Guest",
-    "description": "根据 UserConImpl.registerAsGuest 创建的访客注册接口。必填字段：username、phone、password。",
+    "description": "根据 UserConImpl.registerAsGuest 创建的访客注册接口，请求体类型为 UserRegisterGuestUserDTO。必填字段：username、phone、password。",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
