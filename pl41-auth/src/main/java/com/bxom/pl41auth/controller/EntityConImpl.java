@@ -6,6 +6,7 @@ import com.bxom.pl41utils.annotation.UserPermAnno;
 import com.bxom.pl41utils.models.Entity;
 import com.bxom.pl41utils.models.User;
 import com.bxom.pl41utils.models.dto.EntityInsertDTO;
+import com.bxom.pl41utils.models.dto.EntityLoginDTO;
 import com.bxom.pl41utils.models.dto.EntityRegisterUserDTO;
 import com.bxom.pl41utils.models.req.EntityInsertReq;
 import com.bxom.pl41utils.models.req.EntityRegisterUserReq;
@@ -31,7 +32,7 @@ public class EntityConImpl implements EntityConInter {
     @Override
     @LogAnno(title = "注册-主体", operateType = INSERT)
     @UserPermAnno(funcPermType = GUEST_USER, emitSource = OPEN_API)
-    @RequestMapping("/signin")
+    @RequestMapping("/signup")
     public ResultInfo<User> entityRegisterUser(@Validated({EntityRegisterUserReq.class}) @RequestBody EntityRegisterUserDTO user) {
         return new ResultInfo<>(entityServiceImpl.entityRegisterUser(user));
     }
