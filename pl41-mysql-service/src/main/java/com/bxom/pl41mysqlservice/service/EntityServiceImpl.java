@@ -3,12 +3,14 @@ package com.bxom.pl41mysqlservice.service;
 import com.bxom.pl41mysqlservice.mapper.EntityMapper;
 import com.bxom.pl41mysqlservice.mapper.UserMapper;
 import com.bxom.pl41mysqlservice.module.*;
+import com.bxom.pl41utils.exception.ParametersException;
 import com.bxom.pl41utils.exception.ServiceException;
 import com.bxom.pl41utils.exception.entity.EntityCodeExistException;
 import com.bxom.pl41utils.exception.entity.EntityNameExistException;
 import com.bxom.pl41utils.exception.user.UserNameExistException;
 import com.bxom.pl41utils.exception.user.UserPhoneExistException;
 import com.bxom.pl41utils.models.dto.EntityInsertDTO;
+import com.bxom.pl41utils.models.dto.EntityLoginDTO;
 import com.bxom.pl41utils.models.dto.EntityRegisterUserDTO;
 import com.bxom.pl41utils.models.vo.UserLoginVO;
 import com.bxom.pl41utils.tools.uuid.IdTools;
@@ -79,6 +81,24 @@ public class EntityServiceImpl implements EntityServiceInter {
         return entityMapper.selectByPrimaryKey(insertVal.getUuid());
     }
 
+    @Override
+    public Entity searchEntityByApplier(EntityLoginDTO entity) {
+        if (entity.getCode() != null) return getByEntityCode(entity.getCode());
+        else if (entity.getPhone() != null) return getByPhone(entity.getPhone());
+        else if (entity.getEmail() != null) return getByEmail(entity.getEmail());
+        else throw new ParametersException("entity", entity.toString());
+    }
+
+    @Override
+    public UserLoginVO login(EntityLoginDTO entity) {
+        Entity entityInfo;
+        if (entity.getCode() != null) entityInfo = getByEntityCode(entity.getCode());
+        else if (entity.getPhone() != null) entityInfo = getByPhone(entity.getPhone());
+        else if (entity.getEmail() != null) entityInfo = getByEmail(entity.getEmail());
+        else throw new ParametersException("entity", entity.toString());
+        return userServiceImpl.loginByEntity(entityInfo.getUuid());
+    }
+
     public Entity getByEntityName(String entityName) {
         EntityExample example = new EntityExample();
         example.createCriteria().andNameEqualTo(entityName.trim());
@@ -91,6 +111,22 @@ public class EntityServiceImpl implements EntityServiceInter {
     public Entity getByEntityCode(String entityCode) {
         EntityExample example = new EntityExample();
         example.createCriteria().andCodeEqualTo(entityCode.trim());
+        return getByExample(example);
+    }
+
+    public Entity getByPhone(String phone) {
+        EntityExample example = new EntityExample();
+        example.createCriteria().andPhoneEqualTo(phone.trim());
+        return getByExample(example);
+    }
+
+    public Entity getByEmail(String email) {
+        EntityExample example = new EntityExample();
+        example.createCriteria().andCodeEqualTo(email.trim());
+        return getByExample(example);
+    }
+
+    private Entity getByExample(EntityExample example) {
         List<Entity> entityList = entityMapper.selectByExample(example);
         if (entityList.isEmpty()) return null;
         if (entityList.size() > 1) throw new ServiceException();

@@ -15,6 +15,8 @@ public interface UserServiceInter {
 
     UserLoginVO loginByPhone(UserLoginDTO user);
 
+    UserLoginVO loginByEntity(String entityUuid);
+
     List<User> searchByExample(UserExample example);
 
     UserLoginVO updateUserLoginRecord(String uuid, String ip);

@@ -1,6 +1,7 @@
 package com.bxom.pl41utils.feign.mysql;
 
 import com.bxom.pl41utils.models.dto.EntityInsertDTO;
+import com.bxom.pl41utils.models.dto.EntityLoginDTO;
 import com.bxom.pl41utils.models.dto.EntityRegisterUserDTO;
 import com.bxom.pl41utils.models.resp.ResultInfo;
 import org.springframework.cloud.openfeign.FeignClient;
@@ -21,4 +22,10 @@ public interface EntityInter {
     @PostMapping("/user/add")
     ResultInfo<?> addEntityByGuestUser(@RequestBody EntityInsertDTO entity,
                                        @RequestHeader(REQ_HEAD_USER_INFO) String user);
+
+    @PostMapping("/login")
+    ResultInfo<?> login(@RequestBody EntityLoginDTO entity);
+
+    @PostMapping("/g/applier")
+    ResultInfo<?> searchEntityByApplier(@RequestBody EntityLoginDTO entity);
 }

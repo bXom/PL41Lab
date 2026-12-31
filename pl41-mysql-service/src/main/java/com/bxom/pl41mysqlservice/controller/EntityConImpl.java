@@ -6,6 +6,7 @@ import com.bxom.pl41mysqlservice.service.EntityServiceImpl;
 import com.bxom.pl41utils.annotation.LogAnno;
 import com.bxom.pl41utils.annotation.UserPermAnno;
 import com.bxom.pl41utils.models.dto.EntityInsertDTO;
+import com.bxom.pl41utils.models.dto.EntityLoginDTO;
 import com.bxom.pl41utils.models.dto.EntityRegisterUserDTO;
 import com.bxom.pl41utils.models.resp.ResultInfo;
 import com.bxom.pl41utils.models.vo.UserLoginVO;
@@ -19,6 +20,7 @@ import static com.bxom.pl41utils.enums.FuncEmitSource.FEIGN_API;
 import static com.bxom.pl41utils.enums.FuncEmitSource.OPEN_API;
 import static com.bxom.pl41utils.enums.FuncPermType.GUEST_USER;
 import static com.bxom.pl41utils.enums.OperateType.INSERT;
+import static com.bxom.pl41utils.enums.OperateType.SEARCH;
 
 @RestController
 @RequiredArgsConstructor
@@ -36,9 +38,25 @@ public class EntityConImpl implements EntityConInter {
 
     @Override
     @LogAnno(title = "访客用户新增主体", operateType = INSERT)
-    @UserPermAnno(funcPermType = GUEST_USER, emitSource = OPEN_API)
+    @UserPermAnno(funcPermType = GUEST_USER, emitSource = FEIGN_API)
     @PostMapping("/user/add")
     public ResultInfo<Entity> addEntityByGuestUser(@RequestBody EntityInsertDTO entity, UserLoginVO userInfo) {
         return new ResultInfo<>(entityServiceImpl.addEntityByGuestUser(entity, userInfo));
+    }
+
+    @Override
+    @LogAnno(title = "根据 applier 查询 entity", operateType = SEARCH)
+    @UserPermAnno(funcPermType = GUEST_USER, emitSource = FEIGN_API)
+    @PostMapping("/g/applier")
+    public ResultInfo<Entity> searchEntityByApplier(@RequestBody EntityLoginDTO entity) {
+        return new ResultInfo<>(entityServiceImpl.searchEntityByApplier(entity));
+    }
+
+    @Override
+    @LogAnno(title = "登录-验证码", operateType = SEARCH)
+    @UserPermAnno(funcPermType = GUEST_USER, emitSource = FEIGN_API)
+    @PostMapping("/login")
+    public ResultInfo<UserLoginVO> login(@RequestBody EntityLoginDTO entity) {
+        return new ResultInfo<>(entityServiceImpl.login(entity));
     }
 }

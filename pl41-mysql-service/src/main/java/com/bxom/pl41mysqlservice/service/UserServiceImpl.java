@@ -97,6 +97,24 @@ public class UserServiceImpl implements UserServiceInter {
     }
 
     @Override
+    public UserLoginVO loginByEntity(String entityUuid) {
+        Role entityAdminRole = roleServiceImpl.getRoleByNameKey(
+                Collections.singletonList(ENTITY_ADMIN.name())).get(0);
+        UserExample example = new UserExample();
+        example.createCriteria().andEntityUuidEqualTo(entityUuid)
+                .andUserRoleUuidEqualTo(entityAdminRole.getUuid());
+        List<User> userList = searchByExample(example);
+        if (userList.isEmpty()) {
+            throw new ParametersException("entityUuid", entityUuid);
+        } else if (userList.size() != 1) {
+            throw new ServiceException();
+        }
+        UserLoginVO userLoginVO = updateUserLoginRecord(userList.get(0).getUuid(), "-");
+        tokenService.createToken(userLoginVO);
+        return userLoginVO;
+    }
+
+    @Override
     public List<User> searchByExample(UserExample example) {
         return userMapper.selectByExample(example);
     }

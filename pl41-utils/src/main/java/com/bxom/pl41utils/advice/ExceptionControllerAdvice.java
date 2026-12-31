@@ -1,5 +1,6 @@
 package com.bxom.pl41utils.advice;
 
+import com.bxom.pl41utils.exception.ParametersException;
 import com.bxom.pl41utils.exception.entity.EntityCodeExistException;
 import com.bxom.pl41utils.exception.entity.EntityNameExistException;
 import com.bxom.pl41utils.exception.user.UserNameExistException;
@@ -24,6 +25,16 @@ import java.util.stream.Collectors;
 
 @RestControllerAdvice
 public class ExceptionControllerAdvice {
+
+    /**
+     * 入参数错误
+     */
+    @ExceptionHandler(ParametersException.class)
+    public Object ParametersExceptionHandler(ParametersException e) {
+        e.printStackTrace();
+        return new ResultInfo<>("入参错误: " + e.getKey() + "[" + e.getVal() +
+                "]", ResultCode.BAD_REQUEST_MSG);
+    }
 
     /**
      * 登录失败

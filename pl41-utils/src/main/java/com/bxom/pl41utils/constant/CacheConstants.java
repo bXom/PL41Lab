@@ -2,15 +2,19 @@ package com.bxom.pl41utils.constant;
 
 /**
  * 缓存常量信息
- * 
+ *
  * @author ruoyi
  */
-public class CacheConstants
-{
+public class CacheConstants {
     /**
      * 缓存有效期，默认720（分钟）
      */
     public final static long EXPIRATION = 720;
+
+    /**
+     * verifyCode 缓存有效期，默认15（分钟）
+     */
+    public final static long VERIFY_CODE_EXPIRATION = 15;
 
     /**
      * 缓存刷新时间，默认120（分钟）
@@ -31,6 +35,11 @@ public class CacheConstants
      * 权限缓存前缀
      */
     public final static String LOGIN_TOKEN_KEY = "login_tokens:";
+
+    /**
+     * verifyCode 缓存前缀
+     */
+    public final static String VERIFY_CODE_KEY = "verify_code:";
 
     /**
      * 验证码 redis key
